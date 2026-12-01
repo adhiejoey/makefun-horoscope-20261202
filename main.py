@@ -32,6 +32,9 @@ def main() -> int:
     if text.strip() == "":
         print("entry must not be only whitespace", file=sys.stderr)
         return 1
+    if text != text.strip():
+        print("entry must not have leading or trailing whitespace", file=sys.stderr)
+        return 1
     if "\n" in text or "\r" in text:
         print("entry must be a single line", file=sys.stderr)
         return 1
